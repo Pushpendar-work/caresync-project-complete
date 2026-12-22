@@ -1,0 +1,10 @@
+{
+	"name": "LS_ADLsgen2",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://caresynsacindia.dfs.core.windows.net/"
+		}
+	}
+}
