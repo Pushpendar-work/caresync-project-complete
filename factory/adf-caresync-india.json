@@ -4,7 +4,7 @@
 		"globalParameters": {
 			"recepient": {
 				"type": "string",
-				"value": "\"ai.pushpendar@gmail.com\""
+				"value": "ai.pushpendar@gmail.com"
 			},
 			"Url": {
 				"type": "string",
