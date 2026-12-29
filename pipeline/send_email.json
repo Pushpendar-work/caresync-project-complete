@@ -50,7 +50,7 @@
 				"typeProperties": {
 					"variableName": "subject",
 					"value": {
-						"value": "@{pipeline().globalParameters.ENV}|@{if(greater(activity('check overall failed status').output.firstRow.value,0 ), 'FAILED','SUCCESS')}| caresync master run",
+						"value": "@{pipeline().globalParameters.ENV}|@{if(greater(activity('check overall failed status').output.firstRow.cnt,0 ), 'FAILED','SUCCESS')}| caresync master run",
 						"type": "Expression"
 					}
 				}
@@ -99,7 +99,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "select count(*) from ctrl.audit_log where adf_run_id = @{pipeline().parameters.adf_pipeline_id} and status!='SUCCESS';",
+							"value": "select count(*) as cnt from ctrl.audit_log where adf_run_id = @{pipeline().parameters.adf_pipeline_id} and status!='SUCCESS';",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
@@ -148,7 +148,7 @@
 				"typeProperties": {
 					"variableName": "body",
 					"value": {
-						"value": "{\n  \"receipient\": @{pipeline().globalParameters.recepient},\n  \"subject\": @{variables('subject')},\n  \"body_header\": @{variables('body_header')},\n  \"body_footer\": @{variables('body_footer')},\n  \"body\": @{activity('Read all tables status').output.value}\n}",
+						"value": "{\n  \"receipient\": \"@{pipeline().globalParameters.recepient}\",\n  \"subject\": \"@{variables('subject')}\",\n  \"body_header\": \"@{variables('body_header')}\",\n  \"body_footer\": \"@{variables('body_footer')}\",\n  \"status_table\": @{activity('Read all tables status').output.value}\n}",
 						"type": "Expression"
 					}
 				}
