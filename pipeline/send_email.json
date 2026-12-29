@@ -27,13 +27,21 @@
 					"dataset": {
 						"referenceName": "DS_AzureSqlTable1",
 						"type": "DatasetReference"
-					}
+					},
+					"firstRowOnly": false
 				}
 			},
 			{
 				"name": "prepare_subject",
 				"type": "SetVariable",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "check overall failed status",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"policy": {
 					"secureOutput": false,
 					"secureInput": false
@@ -42,7 +50,7 @@
 				"typeProperties": {
 					"variableName": "subject",
 					"value": {
-						"value": "\"DEV | Success | pipeline is completed\"",
+						"value": "@{pipeline().globalParameters.ENV}|@{if(greater(activity('check overall failed status').output.firstRow.value,0 ), 'FAILED','SUCCESS')}| caresync master run",
 						"type": "Expression"
 					}
 				}
@@ -58,10 +66,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"variableName": "body_header",
-					"value": {
-						"value": "\"Ingestion pipeline has been completed with below detail\"",
-						"type": "Expression"
-					}
+					"value": "Ingestion pipeline has been completed with below detail"
 				}
 			},
 			{
@@ -75,15 +80,12 @@
 				"userProperties": [],
 				"typeProperties": {
 					"variableName": "body_footer",
-					"value": {
-						"value": "\"Please reach out to abc@gmail.com for any issues\"",
-						"type": "Expression"
-					}
+					"value": "Please reach out to abc@gmail.com for any issues."
 				}
 			},
 			{
-				"name": "send_email",
-				"type": "WebActivity",
+				"name": "check overall failed status",
+				"type": "Lookup",
 				"dependsOn": [],
 				"policy": {
 					"timeout": "0.12:00:00",
@@ -92,7 +94,98 @@
 					"secureOutput": false,
 					"secureInput": false
 				},
-				"userProperties": []
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "select count(*) from ctrl.audit_log where adf_run_id = @{pipeline().parameters.adf_pipeline_id} and status!='SUCCESS';",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "DS_AzureSqlTable1",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "Prepare_complete_body",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "prepare_body_header",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "prepare_subject",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "Read all tables status",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "prepare_body_footer",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "body",
+					"value": {
+						"value": "{\n  \"receipient\": @{pipeline().globalParameters.recepient},\n  \"subject\": @{variables('subject')},\n  \"body_header\": @{variables('body_header')},\n  \"body_footer\": @{variables('body_footer')},\n  \"body\": @{activity('Read all tables status').output.value}\n}",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "send_email",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "Prepare_complete_body",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"headers": {
+						"Content-Type": "application/json"
+					},
+					"url": {
+						"value": "@pipeline().globalParameters.Url",
+						"type": "Expression"
+					},
+					"body": {
+						"value": "@variables('body')",
+						"type": "Expression"
+					}
+				}
 			}
 		],
 		"parameters": {
@@ -109,6 +202,9 @@
 				"type": "String"
 			},
 			"subject": {
+				"type": "String"
+			},
+			"body": {
 				"type": "String"
 			}
 		},
