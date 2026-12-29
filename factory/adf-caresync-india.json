@@ -1,0 +1,12 @@
+{
+	"name": "adf-caresync-india",
+	"properties": {
+		"globalParameters": {
+			"recepient": {
+				"type": "string",
+				"value": "\"ai.pushpendar@gmail.com\""
+			}
+		}
+	},
+	"location": "centralindia"
+}
