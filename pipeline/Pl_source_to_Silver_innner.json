@@ -340,7 +340,7 @@
 										"source": {
 											"type": "PostgreSqlV2Source",
 											"query": {
-												"value": "@if(\n    equals(activity('read table details').output.firstRow.load_type, 'FULL'),\n    concat('select * from PUBLIC.', activity('read table details').output.firstRow.source_table_name),\n    concat('select * from PUBLIC.', activity('read table details').output.firstRow.source_table_name, ' where ', activity('read table details').output.firstRow.watermark_column, ' > ','''', activity('read watermark value').output.firstRow.watermark_value, '''')\n)\n",
+												"value": "@if(\n    equals(activity('read table details').output.firstRow.load_type, 'FULL'),\n    concat('select * from PUBLIC.', activity('read table details').output.firstRow.source_table_name),\n    concat('select * from PUBLIC.', activity('read table details').output.firstRow.source_table_name, ' where ', activity('read table details').output.firstRow.watermark_column, ' > ','''', variables('watermark_value'), '''')\n)",
 												"type": "Expression"
 											},
 											"queryTimeout": "02:00:00"
@@ -411,7 +411,7 @@
 												"type": "AzureBlobFSReadSettings",
 												"recursive": true,
 												"modifiedDatetimeStart": {
-													"value": "@coalesce(activity('read watermark value').output.firstRow.watermark_value,'')",
+													"value": "@variables('watermark_value')",
 													"type": "Expression"
 												},
 												"deleteFilesAfterCompletion": false
