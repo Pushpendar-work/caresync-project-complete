@@ -26,11 +26,11 @@
 		"LS_PostgreSql1_properties_typeProperties_username": {
 			"value": "neondb_owner"
 		},
-		"Ls_AzureKeyVault1_properties_typeProperties_baseUrl": {
-			"value": "https://caresync-kv-india.vault.azure.net/"
-		},
 		"Ls_AzureDatabricks1_properties_typeProperties_existingClusterId": {
 			"value": "1225-193152-1cwa7yjf"
+		},
+		"Ls_AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"value": "https://caresync-kv-india.vault.azure.net/"
 		}
 	}
 }

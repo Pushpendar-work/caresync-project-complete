@@ -35,13 +35,13 @@
 			"type": "string",
 			"defaultValue": "neondb_owner"
 		},
-		"Ls_AzureKeyVault1_properties_typeProperties_baseUrl": {
-			"type": "string",
-			"defaultValue": "https://caresync-kv-india.vault.azure.net/"
-		},
 		"Ls_AzureDatabricks1_properties_typeProperties_existingClusterId": {
 			"type": "string",
 			"defaultValue": "1225-193152-1cwa7yjf"
+		},
+		"Ls_AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://caresync-kv-india.vault.azure.net/"
 		},
 		"containerUri": {
 			"type": "string",
