@@ -1126,7 +1126,7 @@
 							"source": {
 								"type": "AzureSqlSource",
 								"sqlReaderQuery": {
-									"value": "select * from ctrl.audit_log where adf_run_id = @{pipeline().parameters.adf_pipeline_id};",
+									"value": "select * from ctrl.audit_log where adf_run_id = '@{pipeline().parameters.adf_pipeline_id}';",
 									"type": "Expression"
 								},
 								"queryTimeout": "02:00:00",
@@ -1208,7 +1208,7 @@
 							"source": {
 								"type": "AzureSqlSource",
 								"sqlReaderQuery": {
-									"value": "select count(*) as cnt from ctrl.audit_log where adf_run_id = @{pipeline().parameters.adf_pipeline_id} and status!='SUCCESS';",
+									"value": "select count(*) as cnt from ctrl.audit_log where adf_run_id = '@{pipeline().parameters.adf_pipeline_id}' and status!='SUCCESS';",
 									"type": "Expression"
 								},
 								"queryTimeout": "02:00:00",
