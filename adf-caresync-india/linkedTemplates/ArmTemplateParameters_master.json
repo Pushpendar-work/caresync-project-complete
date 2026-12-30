@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-caresync-india"
+		},
+		"LS_ADLsgen2_properties_typeProperties_url": {
+			"value": "https://caresynsacindia.dfs.core.windows.net/"
+		},
+		"LS_AzureSqlDatabase1_properties_typeProperties_server": {
+			"value": "caresync-sql-server-india.database.windows.net"
+		},
+		"LS_AzureSqlDatabase1_properties_typeProperties_database": {
+			"value": "caresync-sql-db"
+		},
+		"LS_AzureSqlDatabase1_properties_typeProperties_userName": {
+			"value": "psc_admin"
+		},
+		"LS_PostgreSql1_properties_typeProperties_server": {
+			"value": "ep-late-silence-biptwa9u-pooler.c-5.ap-southeast-1.aws.neon.tech"
+		},
+		"LS_PostgreSql1_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"LS_PostgreSql1_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		},
+		"Ls_AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"value": "https://caresync-kv-india.vault.azure.net/"
+		},
+		"Ls_AzureDatabricks1_properties_typeProperties_existingClusterId": {
+			"value": "1225-193152-1cwa7yjf"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
